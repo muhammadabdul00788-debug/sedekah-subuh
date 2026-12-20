@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="Sedekah Subuh Cake & Bakery — berbagi roti setiap Jumat Subuh di Bandar Lampung.">
+  <title>Sedekah Subuh — Roti yang Sampai, Amanah yang Terjaga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f5f3ed;--ink:#202b31;--muted:#65716d;--teal:#08796d;--teal-dark:#075d55;--mint:#d9eee6;--mint2:#e9f4ee;--line:#e6e4dc;--white:#fffefa;--gold:#ebc67e;--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}a{color:inherit;text-decoration:none}button{font:inherit} .wrap{width:min(1200px,calc(100% - 64px));margin:auto}
+    .top{height:82px;position:sticky;top:0;z-index:20;background:rgba(250,249,245,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(32,43,49,.06)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:13px;min-width:250px}.brandmark{width:46px;height:46px;border-radius:15px;background:var(--teal);display:grid;place-items:center;color:white;font-size:13px;font-weight:700;letter-spacing:.06em}.brandname{font:24px/1.1 var(--serif)}.brandtag{font-size:12px;color:var(--muted);margin-top:4px}.links{display:flex;gap:32px;align-items:center;font-size:14px}.links a:hover{color:var(--teal)}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:13px 21px;font-weight:600;font-size:14px;transition:.2s;cursor:pointer}.btn-primary{background:var(--teal);color:white}.btn-primary:hover{background:var(--teal-dark);transform:translateY(-1px)}.btn-soft{background:#fffefa;color:var(--ink);border:1px solid var(--line)}.btn-soft:hover{border-color:var(--teal);color:var(--teal)}.menu-toggle{display:none;background:none;border:0;font-size:22px;color:var(--ink)}
+    .hero{padding:42px 0 60px;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:480px;height:480px;right:-210px;top:-220px;border-radius:50%;border:1px solid rgba(8,121,109,.09);box-shadow:0 0 0 38px rgba(8,121,109,.025),0 0 0 78px rgba(8,121,109,.018);pointer-events:none}.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:60px;align-items:center;position:relative}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--teal);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700}.eyebrow:before{content:"";width:23px;height:1px;background:var(--teal)}h1,h2,h3,p{margin-top:0}h1{font:clamp(44px,5.2vw,68px)/1.08 var(--serif);letter-spacing:-.025em;margin:19px 0 18px;max-width:680px}h1 em{font-style:normal;color:var(--teal)}.hero-copy{font-size:17px;color:#596660;max-width:540px;margin-bottom:26px}.actions{display:flex;flex-wrap:wrap;gap:12px}.hero-meta{display:flex;gap:25px;margin-top:39px;padding-top:22px;border-top:1px solid var(--line);max-width:500px}.meta-item strong{display:block;font:22px var(--serif)}.meta-item span{font-size:12px;color:var(--muted)}
+    .hero-art{min-height:430px;position:relative;display:grid;place-items:center}.art-halo{position:absolute;width:380px;height:380px;border-radius:50%;background:#e9eee4;right:8%;top:9%}.art-card{position:relative;width:min(440px,100%);height:340px;border-radius:28px;background:#e6eee6;overflow:hidden;box-shadow:0 22px 65px rgba(44,66,55,.12)}.art-sun{position:absolute;width:210px;height:210px;border-radius:50%;background:#f0d69c;right:35px;top:33px;opacity:.8}.art-land{position:absolute;bottom:-40px;left:-10%;width:120%;height:210px;background:#c2d9c7;border-radius:50% 50% 0 0/30% 30% 0 0;transform:rotate(-4deg)}.art-land:after{content:"";position:absolute;left:30%;top:15px;width:90%;height:240px;background:#a9c8b3;border-radius:48% 52% 0 0/18% 24% 0 0;transform:rotate(9deg)}.breadbox{position:absolute;z-index:2;left:50%;top:53%;transform:translate(-50%,-50%) rotate(-4deg);width:220px;height:165px;background:#fcf7e9;border:1px solid rgba(109,85,49,.18);border-radius:8px 8px 18px 18px;box-shadow:0 18px 22px rgba(49,70,55,.17);display:flex;align-items:center;justify-content:center}.breadbox:before{content:"";position:absolute;top:-22px;left:-1px;width:220px;height:40px;background:#f5e5bc;border:1px solid rgba(109,85,49,.18);transform:skewY(-8deg);border-radius:9px 9px 2px 2px}.breadbox:after{content:"JUMAT\A BERKAH";white-space:pre;text-align:center;display:grid;place-items:center;width:84px;height:80px;border:1px solid #d8c99e;color:#477568;font-size:12px;font-weight:700;letter-spacing:.08em;line-height:1.35;background:#fffdf5;transform:translateY(7px);border-radius:50%}.roll{position:absolute;z-index:3;width:73px;height:40px;background:linear-gradient(90deg,#dda75d,#f1cb85 48%,#d8994e);border-radius:24px;top:31%;left:40%;transform:rotate(12deg);box-shadow:inset 0 -5px 0 rgba(148,87,28,.1)}.roll.r2{left:57%;top:29%;transform:rotate(-11deg);background:linear-gradient(90deg,#e2af6b,#f6d89c 48%,#dc9d59)}.roll.r3{left:49%;top:38%;transform:rotate(3deg);width:78px}.art-note{position:absolute;z-index:4;left:0;bottom:10px;background:var(--white);border:1px solid rgba(32,43,49,.06);border-radius:16px;padding:14px 18px;box-shadow:0 12px 28px rgba(32,43,49,.08)}.art-note b{display:block;font-size:14px}.art-note span{font-size:12px;color:var(--muted)}.floating-tag{position:absolute;z-index:4;right:0;top:30px;background:var(--white);border-radius:999px;padding:10px 15px;box-shadow:0 10px 26px rgba(32,43,49,.08);font-size:12px;font-weight:600;color:var(--teal-dark)}.floating-tag i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#55a47a;margin-right:7px}
+    .facts{background:#fffefa;border:1px solid var(--line);border-radius:23px;padding:25px 30px;display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px;box-shadow:0 8px 32px rgba(32,43,49,.035)}.fact{padding:4px 22px;border-right:1px solid var(--line)}.fact:first-child{padding-left:4px}.fact:last-child{border:0}.fact strong{display:block;font:26px/1.15 var(--serif);margin-bottom:5px}.fact span{font-size:13px;color:var(--muted)}
+    section{padding:92px 0}.section-head{max-width:670px;margin-bottom:36px}.section-head h2{font:clamp(34px,4vw,48px)/1.13 var(--serif);letter-spacing:-.02em;margin:14px 0}.section-head p{color:var(--muted);font-size:16px;margin:0}.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:58px;align-items:start}.about-copy{font-size:16px;color:#596660}.about-copy strong{color:var(--ink)}.detail-card{background:var(--mint2);border-radius:24px;padding:29px 31px;position:relative;overflow:hidden}.detail-card:after{content:"";position:absolute;right:-47px;top:-65px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(8,121,109,.13);box-shadow:0 0 0 22px rgba(8,121,109,.035)}.detail-card h3{font:26px var(--serif);margin-bottom:17px;position:relative;z-index:1}.detail-row{position:relative;z-index:1;display:grid;grid-template-columns:135px 1fr;gap:15px;padding:11px 0;border-top:1px solid rgba(8,121,109,.12);font-size:14px}.detail-row span:first-child{color:var(--muted)}.detail-row b{font-weight:600}
+    .process{background:#eaf1eb}.process .section-head{margin-bottom:42px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.step{background:#fffefa;border-radius:20px;padding:23px 21px;min-height:204px;border:1px solid rgba(32,43,49,.05)}.step-num{width:38px;height:38px;border-radius:13px;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-size:13px;font-weight:700;margin-bottom:23px}.step h3{font:22px/1.15 var(--serif);margin-bottom:10px}.step p{font-size:14px;color:var(--muted);margin:0}.process-foot{margin-top:19px;padding:15px 18px;border-radius:14px;background:#dfece2;color:#4b6258;font-size:13px}
+    .transparency-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px}.trans-card{border-radius:24px;padding:31px;background:var(--white);border:1px solid var(--line)}.trans-card.teal{background:var(--teal);color:white;border-color:var(--teal)}.trans-card h3{font:29px/1.2 var(--serif);margin:12px 0}.trans-card p{color:var(--muted);font-size:14px}.trans-card.teal p{color:rgba(255,255,255,.77)}.big-price{font:clamp(44px,5vw,61px)/1.1 var(--serif);margin:22px 0 4px}.price-sub{font-size:13px;color:rgba(255,255,255,.75)}.bread-count{display:flex;gap:9px;margin:23px 0 0}.bread-count span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14);font-size:13px}.table-wrap{overflow:auto;margin-top:17px}.data-table{width:100%;border-collapse:collapse;min-width:440px}.data-table th,.data-table td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);font-size:13px}.data-table th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}.data-table td{color:#41504b}.status{display:inline-flex;padding:4px 9px;border-radius:999px;background:#f2eee3;color:#79683f;font-size:11px;white-space:nowrap}.empty-note{font-size:12px;color:var(--muted);padding-top:13px}.trans-foot{margin-top:18px;padding:12px 14px;background:#f3f5ef;border-radius:12px;font-size:12px;color:#5b6861}
+    .location{background:#f0eee6}.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.map-art{min-height:300px;border-radius:24px;position:relative;overflow:hidden;background:#e5ece1;border:1px solid #dce5d8}.map-art svg{width:100%;height:100%;position:absolute;inset:0}.map-label{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);border-radius:14px;background:#fffefa;padding:11px 15px;box-shadow:0 8px 22px rgba(32,43,49,.12);font-size:12px;font-weight:700;white-space:nowrap}.map-pin{color:var(--teal);font-size:18px;margin-right:5px}.address{font-size:15px;color:#58645e;max-width:430px}.location-note{border-left:2px solid var(--teal);padding:6px 0 6px 15px;margin-top:24px;color:#65716d;font-size:13px}
+    .faq-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.faq{border:1px solid var(--line);border-radius:16px;background:var(--white);padding:0 19px}.faq summary{cursor:pointer;list-style:none;padding:17px 25px 17px 0;font-weight:600;font-size:14px;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";position:absolute;right:0;top:14px;font-size:21px;color:var(--teal);font-weight:400}.faq[open] summary:after{content:"−"}.faq p{font-size:13px;color:var(--muted);margin:0;padding:0 0 17px}
+    .cta{padding:0 0 90px}.cta-box{background:#dcece3;border-radius:26px;padding:42px 48px;display:flex;align-items:center;justify-content:space-between;gap:28px}.cta-box h2{font:clamp(30px,3.7vw,43px)/1.12 var(--serif);margin:0 0 8px}.cta-box p{margin:0;color:#596660;font-size:14px}.cta-actions{display:flex;gap:10px;flex-shrink:0}.footer{background:#202e30;color:white;padding:28px 0}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer .brandname{font-size:20px}.footer .brandtag{color:rgba(255,255,255,.6)}.footer .brandmark{background:#168878}.footer-note{font-size:11px;color:rgba(255,255,255,.57);max-width:470px;text-align:right}.mobile-menu{display:none}
+    @media(max-width:900px){.wrap{width:min(100% - 40px,700px)}.links{gap:18px}.hero-grid{gap:24px;grid-template-columns:1fr 1fr}.hero-art{min-height:350px}.art-card{height:300px}.art-halo{width:310px;height:310px}.facts{grid-template-columns:repeat(2,1fr);row-gap:18px}.fact:nth-child(2){border:0}.fact:nth-child(3){padding-left:4px}.about-grid,.location-grid{gap:28px}.steps{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.wrap{width:calc(100% - 36px)}.top{height:70px}.brand{min-width:0}.brandmark{width:41px;height:41px;border-radius:13px}.brandname{font-size:21px}.brandtag{font-size:11px}.links,.nav>.btn-primary{display:none}.menu-toggle{display:block}.mobile-menu{position:absolute;top:70px;left:0;right:0;background:#faf9f5;padding:12px 18px 18px;border-bottom:1px solid var(--line);box-shadow:0 12px 22px rgba(32,43,49,.06)}.mobile-menu.open{display:grid}.mobile-menu a{padding:10px 4px;font-size:14px}.hero{padding:34px 0 38px}.hero-grid{grid-template-columns:1fr;gap:8px}.hero-copy{font-size:16px}.hero-meta{margin-top:28px}.hero-art{min-height:340px;margin-top:5px}.art-card{height:290px;width:calc(100% - 20px)}.art-halo{width:300px;height:300px;right:8%;top:4%}.floating-tag{right:-4px;top:12px}.facts{padding:20px;gap:16px 0}.fact{padding:4px 12px}.fact strong{font-size:23px}.fact span{font-size:12px}.fact:nth-child(2){padding-right:0}.section-head{margin-bottom:27px}section{padding:67px 0}.about-grid,.location-grid,.transparency-grid{grid-template-columns:1fr;gap:19px}.detail-card{padding:23px}.detail-row{grid-template-columns:110px 1fr;font-size:13px}.steps{gap:10px}.step{padding:17px 15px;min-height:190px}.step h3{font-size:20px}.step p{font-size:13px}.step-num{margin-bottom:18px}.trans-card{padding:24px}.faq-list{grid-template-columns:1fr}.cta{padding-bottom:62px}.cta-box{padding:29px 24px;align-items:flex-start;flex-direction:column}.cta-actions{flex-wrap:wrap}.footer-row{align-items:flex-start;flex-direction:column}.footer-note{text-align:left}.map-art{min-height:240px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+    .public-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}.public-metrics>div{padding:13px 12px;border-radius:12px;background:#f4f6f0}.public-metrics span{display:block;color:var(--muted);font-size:11px;line-height:1.35}.public-metrics b{display:block;font:20px var(--serif);margin-top:4px}
+    .demo-area{background:#f5f3ed}.demo-layout{display:grid;grid-template-columns:1fr .85fr;gap:22px;align-items:stretch}.donation-form,.demo-side{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:30px}.form-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}.form-kicker{font-size:11px;color:var(--teal);font-weight:700;letter-spacing:.12em}.form-top h3{font:29px var(--serif);margin:4px 0 0}.demo-pill{font-size:10px;letter-spacing:.08em;font-weight:700;color:#8c6a26;background:#f4ebd6;border-radius:999px;padding:7px 10px;white-space:nowrap}.field-label{display:block;margin:16px 0 7px;font-size:13px;font-weight:600}.field-label span{font-weight:400;color:var(--muted);margin-left:4px;font-size:12px}.donation-form input:not([type=checkbox]),.donation-form select{width:100%;height:46px;border:1px solid #deded6;border-radius:11px;background:white;padding:0 13px;color:var(--ink);font:14px var(--sans);outline:0}.donation-form input:focus,.donation-form select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(8,121,109,.1)}.donation-form input:disabled{background:#f2f1ec;color:#8e9690}.check-row{display:flex;align-items:center;gap:9px;margin-top:10px;font-size:13px;color:#52605a}.check-row input{accent-color:var(--teal);width:16px;height:16px}.amount-wrap{height:46px;border:1px solid #deded6;border-radius:11px;background:#fff;display:flex;align-items:center;padding:0 13px;gap:8px;color:var(--muted);font-size:14px}.amount-wrap:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px rgba(8,121,109,.1)}.amount-wrap input:not([type=checkbox]){border:0!important;box-shadow:none!important;padding:0!important;height:42px!important}.amount-hint{font-size:12px;color:var(--teal-dark);margin-top:7px}.form-submit{width:100%;margin-top:22px}.form-privacy{font-size:11px;color:var(--muted);text-align:center;margin:12px 0 0}.demo-side{background:#e4efe6;position:relative;overflow:hidden;padding:34px}.demo-side-mark{position:absolute;right:20px;top:4px;font:108px/.95 var(--serif);color:rgba(8,121,109,.07)}.demo-side .eyebrow{font-size:11px}.demo-side h3{font:34px/1.12 var(--serif);max-width:360px;margin:14px 0}.demo-side>p{font-size:14px;color:#5c6d64;max-width:430px}.mini-flow{display:flex;align-items:center;gap:9px;margin:24px 0;font-size:12px;font-weight:600;color:#28574b}.mini-flow i{height:1px;width:22px;background:#91b7a4}.demo-warning{border-top:1px solid rgba(8,121,109,.17);padding-top:17px;margin-top:21px}.demo-warning b,.demo-warning span{display:block}.demo-warning b{font-size:13px;color:#28574b}.demo-warning span{font-size:12px;color:#64776c;margin-top:3px}.success-toast{display:flex;align-items:center;gap:13px;margin-top:15px;padding:15px 18px;background:#e0f2e7;border:1px solid #cce6d5;border-radius:15px;color:#225c42}.success-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#bfe3cd;font-weight:700}.success-toast b,.success-toast small{display:block}.success-toast b{font-size:13px}.success-toast small{font-size:12px;color:#567365}.success-toast>a{font-size:12px;font-weight:700;text-decoration:underline;margin-left:auto}
+    .dashboard-section{background:#eaf1eb}.dashboard-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}.dashboard-head h2{font:clamp(35px,4vw,48px)/1.1 var(--serif);margin:12px 0 8px}.dashboard-head p{color:var(--muted);margin:0}.dashboard-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.btn-reset{color:#805b50;border:1px solid #e4d7d0;background:#fffefa}.btn-reset:hover{border-color:#bd8c7e}.dashboard-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:17px}.dashboard-metrics article{background:var(--white);border:1px solid rgba(32,43,49,.05);border-radius:17px;padding:18px 19px}.dashboard-metrics span,.dashboard-metrics small{display:block;color:var(--muted);font-size:12px}.dashboard-metrics b{display:block;font:27px var(--serif);margin:7px 0 4px}.records-card{background:var(--white);border:1px solid var(--line);border-radius:21px;padding:23px 25px}.records-title{display:flex;justify-content:space-between;align-items:center;gap:15px}.records-title h3{font:25px var(--serif);margin:0 0 4px}.records-title p{color:var(--muted);font-size:12px;margin:0}.record-count{font-size:12px;color:var(--teal-dark);background:var(--mint2);padding:6px 10px;border-radius:999px;white-space:nowrap}.records-table{min-width:640px}.records-table th,.records-table td{padding:13px 10px}.records-table td small{display:block;color:#89938d;font-size:10px}.status-confirmed{background:#e1f1e5;color:#397052}.status-delivered{background:#d8eee7;color:#246354}.status-pending{background:#f4ebd6;color:#806632}.records-foot,.empty-records{margin-top:14px;color:var(--muted);font-size:11px}.empty-records{padding:28px;text-align:center;background:#f5f6f1;border-radius:13px}.records-card [hidden]{display:none!important}
+    @media(max-width:900px){.demo-layout{grid-template-columns:1fr 1fr}.dashboard-head{align-items:flex-start;flex-direction:column}.dashboard-metrics{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.public-metrics{grid-template-columns:1fr}.public-metrics>div{display:flex;align-items:center;justify-content:space-between}.public-metrics b{font-size:18px;margin:0}.demo-layout{grid-template-columns:1fr}.donation-form,.demo-side{padding:23px}.demo-side h3{font-size:30px}.dashboard-tools{width:100%}.dashboard-tools .demo-pill{order:-1}.dashboard-metrics{gap:8px}.dashboard-metrics article{padding:15px 13px}.dashboard-metrics span{font-size:11px;line-height:1.35}.dashboard-metrics b{font-size:23px}.records-card{padding:18px 15px}.records-title{align-items:flex-start}.success-toast{align-items:flex-start;flex-wrap:wrap}.success-toast>a{margin-left:41px}.mini-flow{gap:5px;font-size:11px}.mini-flow i{width:13px}}
+    .brand{min-width:210px;gap:0}.brandname,.brandtag{display:block}.brandname{line-height:1.15}.brandtag{margin-top:5px;line-height:1.3}.hero-grid{align-items:start}.hero-art{min-height:0;align-self:start;margin-top:10px}.art-card{width:min(480px,100%);height:auto;aspect-ratio:auto;background:var(--white);margin:0}.art-card img{width:100%;height:auto;aspect-ratio:626/462;display:block;object-fit:cover}.art-card figcaption{padding:17px 21px 20px;color:var(--ink)}.art-card figcaption strong{display:block;font:24px/1.2 var(--serif);color:var(--teal-dark)}.art-card figcaption span{display:block;margin-top:5px;font-size:14px;color:var(--muted)}.hero h1{font-size:clamp(38px,4.3vw,58px);line-height:1.12}
+    @media(max-width:640px){.brand{min-width:0}.hero-art{margin-top:14px}.hero h1{font-size:clamp(36px,9vw,48px)}.art-card figcaption{padding:14px 17px 17px}.art-card figcaption strong{font-size:21px}}
+    .hero{padding-bottom:24px}
+    .hero-grid{grid-template-columns:1.12fr .88fr;gap:clamp(24px,4vw,60px);align-items:center;border-bottom:1px solid var(--line);padding-bottom:28px}
+    .hero-art{display:flex;justify-content:flex-end;align-items:center;min-height:0;min-width:0;margin:0}
+    .hero-art .art-halo{display:none}
+    .hero-art .art-card{width:min(100%,420px);margin:0}
+    @media(max-width:640px){
+      .hero{padding-bottom:20px}
+      .hero-grid{grid-template-columns:1fr;gap:24px;align-items:start;padding-bottom:20px}
+      .hero-art{justify-content:center;margin:0}
+      .hero-art .art-card{width:100%}
+    }
+    /* Consistent spacing and alignment across sections */
+    [hidden]{display:none!important}
+    .wrap{width:min(1200px,calc(100% - 64px))}
+    .nav{display:grid;grid-template-columns:minmax(185px,1fr) auto minmax(150px,1fr);gap:16px}
+    .nav .brand{min-width:0;justify-self:start}
+    .nav>.btn-primary{justify-self:end;white-space:nowrap}
+    .links{gap:clamp(16px,2.2vw,32px);height:100%}
+    .links a{display:flex;align-items:center;position:relative;height:100%;white-space:nowrap}
+    .links a[aria-current="location"]{color:var(--teal-dark);font-weight:600}
+    .links a[aria-current="location"]:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0;background:var(--teal)}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+    section:not(.hero){padding:clamp(48px,6vw,84px) 0}
+    .section-head{margin-bottom:clamp(22px,3vw,36px)}
+    .section-head h2{margin:12px 0;line-height:1.14}
+    .section-head p{line-height:1.6}
+    .hero-grid{align-items:center}
+    .hero-art{align-self:center}
+    .about-grid,.location-grid,.transparency-grid,.demo-layout{align-items:start;gap:clamp(22px,3.5vw,48px)}
+    .about-grid>.section-head,.location-grid .section-head{margin-bottom:0}
+    .about-copy{margin-bottom:20px}
+    .steps{align-items:stretch;gap:16px}
+    .step{height:100%;min-height:0;padding:24px 20px}
+    .step-num{margin-bottom:18px}
+    .transparency-grid{align-items:stretch;gap:20px}
+    .trans-card{padding:clamp(22px,2.7vw,32px);min-width:0}
+    .bread-count{flex-wrap:wrap;gap:7px}
+    .public-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .map-art{min-height:clamp(250px,28vw,360px)}
+    .map-label{top:65%;max-width:calc(100% - 20px);white-space:normal;text-align:center}
+    .faq-list{gap:14px}
+    .demo-layout{grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
+    .demo-side{min-width:0}
+    #other-bank:not([hidden]){margin-top:9px}
+    .dashboard-head{align-items:center}
+    .dashboard-metrics{gap:14px}
+    .records-table th,.records-table td{padding:15px 12px}
+    .records-table th:first-child,.records-table td:first-child{padding-left:4px}
+    .cta{padding-bottom:clamp(48px,6vw,84px)}
+    @media(max-width:980px){
+      .wrap{width:calc(100% - 40px)}
+      .top{height:72px}
+      .nav{display:flex;justify-content:space-between}
+      .links,.nav>.btn-primary{display:none}
+      .menu-toggle{display:block;cursor:pointer}
+      .mobile-menu{position:absolute;top:72px;left:0;right:0;background:#faf9f5;padding:10px 20px 18px;border-bottom:1px solid var(--line);box-shadow:0 12px 22px rgba(32,43,49,.06)}
+      .mobile-menu.open{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px}
+      .mobile-menu a{padding:10px 4px;font-size:14px}
+      .dashboard-head{align-items:flex-start;flex-direction:column}
+    }
+    @media(min-width:641px) and (max-width:980px){
+      .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .demo-layout{grid-template-columns:1.1fr .9fr}
+    }
+    @media(max-width:640px){
+      .wrap{width:calc(100% - 36px)}
+      .top{height:70px}
+      .mobile-menu{top:70px}
+      .mobile-menu.open{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .hero-grid{grid-template-columns:1fr;gap:22px}
+      .hero-art .art-card{max-width:440px}
+      .about-grid,.location-grid,.transparency-grid,.demo-layout,.faq-list{grid-template-columns:1fr;gap:18px}
+      .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .step{padding:17px 14px}
+      .public-metrics{grid-template-columns:1fr}
+      .detail-row{grid-template-columns:minmax(85px,.7fr) minmax(0,1.3fr);gap:10px}
+      .dashboard-tools{width:100%}
+      .dashboard-metrics{gap:9px}
+      .records-title{flex-wrap:wrap}
+    }
+    @media(max-width:380px){
+      .steps{grid-template-columns:1fr}
+      .mini-flow{flex-wrap:wrap}
+    }
+    .eyebrow:before{flex:0 0 23px}
+    @media(min-width:641px) and (max-width:820px){
+      .about-grid{grid-template-columns:1fr;gap:20px}
+      .about-grid>.section-head{max-width:670px}
+    }
+    @media(max-width:380px){
+      .hero h1{font-size:clamp(30px,9.5vw,36px)}
+      .hero .actions{gap:8px}
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="#atas" aria-label="Sedekah Subuh Cake and Bakery">
+        <span><span class="brandname">Sedekah Subuh</span><span class="brandtag">Cake & Bakery · Bandar Lampung</span></span>
+      </a>
+      <nav class="links" aria-label="Navigasi utama"><a href="#program">Program</a><a href="#alur">Alur</a><a href="#transparansi">Transparansi</a><a href="#lokasi">Lokasi</a><a href="#dashboard">Dashboard</a></nav>
+      <a class="btn btn-primary" href="#donasi">Donasi sekarang</a>
+      <button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+      <nav class="mobile-menu" aria-label="Navigasi seluler"><a href="#program">Program</a><a href="#alur">Alur penyaluran</a><a href="#transparansi">Transparansi</a><a href="#lokasi">Lokasi</a><a href="#donasi">Donasi</a><a href="#dashboard">Dashboard</a></nav>
+    </div>
+  </header>
+  <main id="atas">
+    <section class="hero" id="program">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Sedekah makanan setiap Jumat</div>
+          <h1>Roti yang sampai.<br><em>Amanah yang terjaga.</em></h1>
+          <p class="hero-copy">Sedekah Subuh Cake & Bakery menyalurkan roti dan cake kepada jamaah masjid, panti asuhan, tunawisma, dan pencari nafkah di jalanan.</p>
+          <div class="actions"><a class="btn btn-primary" href="#donasi">Donasi sekarang</a><a class="btn btn-soft" href="#transparansi">Lihat transparansi</a></div>
+        </div>
+        <div class="hero-art">
+          <div class="art-halo"></div>
+          <figure class="art-card"><img src="assets/penyaluran-sedekah.png" alt="Ilustrasi penyaluran box sedekah kepada penerima manfaat"><figcaption><strong>Berbagi roti, menebar berkah.</strong><span>Setiap Jumat Subuh, sedekah disalurkan kepada sesama.</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap about-grid">
+        <div class="section-head"><div class="eyebrow">Tentang program</div><h2>Berbagi sederhana, dilakukan dengan rutin.</h2><p>Kegiatan sosial yang menghubungkan donatur dengan penerima manfaat melalui sedekah roti.</p></div>
+        <div><p class="about-copy"><strong>Sedekah Subuh Cake & Bakery</strong> dikelola oleh Nadya Hafizhah Nawawi. Box berisi 10 roti disiapkan berdasarkan dana yang diterima, lalu disalurkan setiap Jumat waktu Subuh. Program ini tidak berorientasi pada penjualan.</p>
+          <div class="detail-card"><h3>Informasi program</h3><div class="detail-row"><span>Bentuk bantuan</span><b>Roti dan cake</b></div><div class="detail-row"><span>Nilai per box</span><b>Rp70.000 · isi 10 roti</b></div><div class="detail-row"><span>Penerima manfaat</span><b>Jamaah masjid, panti asuhan, tunawisma, pencari nafkah</b></div><div class="detail-row"><span>Pengelola</span><b>Nadya Hafizhah Nawawi</b></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="process" id="alur">
+      <div class="wrap"><div class="section-head"><div class="eyebrow">Alur penyaluran</div><h2>Dari donasi, sampai menjadi box roti.</h2><p>Setiap kegiatan melewati rangkaian sederhana agar jumlah dan penyalurannya bisa diperiksa.</p></div>
+        <div class="steps"><article class="step"><div class="step-num">01</div><h3>Donasi diterima</h3><p>Pengelola menerima donasi melalui transfer atau tunai dan mencatat dana yang masuk.</p></article><article class="step"><div class="step-num">02</div><h3>Roti disiapkan</h3><p>Roti dibeli dan dihitung kembali agar jumlah box sesuai dengan dana yang diterima.</p></article><article class="step"><div class="step-num">03</div><h3>Disalurkan saat Subuh</h3><p>Box dibagikan langsung pada Jumat Subuh kepada penerima manfaat.</p></article><article class="step"><div class="step-num">04</div><h3>Laporan dibagikan</h3><p>Foto dikirim kepada donatur melalui WhatsApp; video dapat dikirimkan setelah distribusi jika diminta.</p></article></div>
+        <div class="process-foot">Dokumentasi box disiapkan sekitar pukul 04.00 WIB sebelum distribusi, sesuai proses yang dijelaskan dalam dokumen tugas.</div>
+      </div>
+    </section>
+    <section id="transparansi">
+      <div class="wrap"><div class="section-head"><div class="eyebrow">Transparansi</div><h2>Informasi yang jelas, tanpa angka yang dibuat-buat.</h2><p>Nominal per box dan alur pencatatan bisa dilihat di sini. Rekap kegiatan aktual perlu diisi oleh pengelola.</p></div>
+        <div class="transparency-grid">
+          <article class="trans-card teal"><div class="eyebrow" style="color:#c8e9dc">Patokan donasi</div><div class="big-price">Rp70.000</div><div class="price-sub">untuk 1 box berisi 10 roti</div><div class="bread-count" aria-label="10 roti dalam satu box"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div><p style="margin:22px 0 0">Jumlah roti dan box diperiksa sebelum kegiatan disalurkan.</p></article>
+          <article class="trans-card"><div class="eyebrow">Rekap kegiatan</div><h3>Jejak donasi dan penyaluran</h3><p>Ringkasan dana yang diterima, jumlah box, dan hasil penyaluran.</p><div class="public-metrics"><div><span>Total terkonfirmasi</span><b id="public-total">Rp210.000</b></div><div><span>Box didukung</span><b id="public-boxes">3 box</b></div><div><span>Box tersalurkan</span><b id="public-delivered">1 box</b></div></div><div class="trans-foot">Ringkasan donasi terkonfirmasi dan penyaluran program.</div></article>
+        </div>
+      </div>
+    </section>
+    <section class="location" id="lokasi">
+      <div class="wrap location-grid"><div><div class="section-head"><div class="eyebrow">Lokasi program</div><h2>Dari Bandar Lampung, untuk sesama.</h2></div><p class="address">Jl. Turunan Pemuka, Gg. ST Mansur 2 No. 123, Pramuka, Bandar Lampung.</p><div class="location-note">Lokasi dan kelompok penerima dapat menyesuaikan permintaan donatur serta rencana penyaluran.</div></div>
+        <div class="map-art" role="img" aria-label="Ilustrasi peta lokasi program di Bandar Lampung"><svg viewBox="0 0 600 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 68 C95 25 110 125 215 82 S350 24 420 78 530 132 640 70" fill="none" stroke="#fffefa" stroke-width="20"/><path d="M-30 246 C80 180 140 298 240 240 S390 188 450 230 540 291 630 220" fill="none" stroke="#fffefa" stroke-width="16"/><path d="M104 -20 C135 75 60 120 115 205 S183 270 147 360" fill="none" stroke="#fffefa" stroke-width="14"/><path d="M380 -20 C330 45 405 117 365 170 S305 256 343 350" fill="none" stroke="#fffefa" stroke-width="13"/><path d="M-10 154 C110 112 194 168 280 139 S430 117 620 158" fill="none" stroke="#cadbca" stroke-width="3" stroke-dasharray="4 8"/><path d="M215 -20 C262 52 227 112 278 193 S333 276 300 350" fill="none" stroke="#cadbca" stroke-width="3" stroke-dasharray="4 8"/><circle cx="300" cy="155" r="31" fill="#08796d" opacity=".12"/><circle cx="300" cy="155" r="13" fill="#08796d"/><circle cx="300" cy="155" r="5" fill="#fffefa"/></svg><div class="map-label"><span class="map-pin">●</span> Pramuka, Bandar Lampung</div></div>
+      </div>
+    </section>
+    <section id="cara-ikut">
+      <div class="wrap"><div class="section-head"><div class="eyebrow">Pertanyaan umum</div><h2>Yang perlu diketahui sebelum ikut berbagi.</h2></div><div class="faq-list">
+        <details class="faq"><summary>Berapa nilai donasi untuk satu box?</summary><p>Rp70.000 untuk satu box berisi 10 roti, berdasarkan keterangan dalam dokumen tugas.</p></details>
+        <details class="faq"><summary>Kapan roti disalurkan?</summary><p>Setiap Jumat waktu Subuh. Persiapan dan distribusi dilakukan sebelum atau pada waktu tersebut.</p></details>
+        <details class="faq"><summary>Siapa yang menerima sedekah?</summary><p>Jamaah masjid, panti asuhan, tunawisma, dan pencari nafkah di jalanan.</p></details>
+        <details class="faq"><summary>Bagaimana donatur menerima laporan?</summary><p>Foto box dikirim melalui WhatsApp sebelum dibagikan. Video distribusi dikirim setelah kegiatan jika diminta.</p></details>
+      </div></div>
+    </section>
+    <section class="demo-area" id="donasi">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Donasi</div><h2>Titipkan sedekah untuk Jumat ini.</h2><p>Isi informasi donasi dan pilih tujuan penyalurannya.</p></div>
+        <div class="demo-layout">
+          <form class="donation-form" id="donation-form">
+            <div class="form-top"><div><span class="form-kicker">FORM DONASI</span><h3>Ikut titip sedekah</h3></div></div>
+            <label class="field-label" for="donor-name">Nama donatur <span>opsional</span></label>
+            <input id="donor-name" name="donorName" type="text" maxlength="60" placeholder="Nama donatur" autocomplete="name">
+            <label class="check-row"><input type="checkbox" id="donor-anonymous"><span>Tampilkan sebagai donatur anonim</span></label>
+            <label class="field-label" for="donation-amount">Nominal donasi</label>
+            <div class="amount-wrap"><span>Rp</span><input id="donation-amount" name="amount" type="number" min="1000" step="1000" value="70000" required></div>
+            <div class="amount-hint" id="box-estimate">Setara dengan 1 box (patokan Rp70.000 per box).</div>
+            <label class="field-label" for="donation-method">Metode donasi</label>
+            <select id="donation-method" name="method">
+              <option value="BRI">BRI</option><option value="BCA">BCA</option><option value="BNI">BNI</option>
+              <option value="Mandiri">Mandiri</option><option value="BSI">BSI</option>
+              <option value="Bank lainnya">Bank lainnya</option><option value="Tunai">Tunai</option>
+            </select>
+            <input id="other-bank" name="other-bank" aria-label="Nama bank lainnya" placeholder="Nama bank lainnya" hidden disabled>
+            <label class="field-label" for="donation-purpose">Tujuan donasi</label>
+            <select id="donation-purpose" name="purpose"><option>Sedekah Subuh Cake & Bakery</option><option>Kegiatan Jumat berikutnya</option></select>
+            <button class="btn btn-primary form-submit" type="submit">Kirim donasi</button>
+            <p class="form-privacy">Nama donatur dapat disamarkan pada ringkasan publik.</p>
+          </form>
+          <aside class="demo-side"><div class="demo-side-mark">01</div><div class="eyebrow">Alur donasi</div><h3>Dari formulir ke rekap, langsung terlihat.</h3><p>Donasi yang masuk tercatat di dashboard dengan status verifikasi. Pengelola memperbarui jumlah box dan hasil penyaluran setelah kegiatan.</p><div class="mini-flow"><span>Form donasi</span><i></i><span>Verifikasi</span><i></i><span>Penyaluran</span></div><div class="demo-warning"><b>Laporan penyaluran</b><span>Ringkasan dana, box roti, dan distribusi tersedia untuk ditinjau.</span></div></aside>
+        </div>
+        <div class="success-toast" id="donation-success" role="status" aria-live="polite" hidden></div>
+      </div>
+    </section>
+    <section class="dashboard-section" id="dashboard">
+      <div class="wrap">
+        <div class="dashboard-head"><div><div class="eyebrow">Area pengelola</div><h2>Dashboard donasi</h2><p>Ringkasan donasi dan penyaluran program.</p></div><div class="dashboard-tools"><button class="btn btn-soft" id="export-csv" type="button">Unduh CSV</button><button class="btn btn-reset" id="reset-demo" type="button">Atur ulang data</button></div></div>
+        <div class="dashboard-metrics"><article><span>Total donasi terkonfirmasi</span><b id="admin-total">Rp210.000</b><small>Dana tercatat</small></article><article><span>Box didukung</span><b id="admin-boxes">3</b><small>Per Rp70.000</small></article><article><span>Box tersalurkan</span><b id="admin-delivered">1</b><small>Jumlah distribusi</small></article><article><span>Menunggu verifikasi</span><b id="admin-pending">1</b><small>Perlu konfirmasi</small></article></div>
+        <div class="records-card"><div class="records-title"><div><h3>Riwayat donasi</h3><p>Donasi terbaru dan status penyalurannya.</p></div><span class="record-count" id="record-count">3 catatan</span></div><div class="table-wrap"><table class="data-table records-table"><thead><tr><th>Donatur</th><th>Tanggal</th><th>Nominal</th><th>Box</th><th>Metode</th><th>Status</th></tr></thead><tbody id="donation-rows"></tbody></table></div><div class="empty-records" id="empty-records" hidden>Belum ada catatan donasi. Tambahkan donasi melalui formulir di atas.</div><div class="records-foot">Informasi donatur hanya tampil di area pengelola. Ringkasan publik tidak menampilkan identitas donatur.</div></div>
+      </div>
+    </section>
+    <div class="cta"><div class="wrap"><div class="cta-box"><div><h2>Setiap donasi,<br>tercatat dengan baik.</h2><p>Pantau dana yang diterima dan box roti yang disalurkan.</p></div><div class="cta-actions"><a class="btn btn-primary" href="#donasi">Donasi sekarang</a><a class="btn btn-soft" href="#dashboard">Lihat dashboard</a></div></div></div></div>
+  </main>
+  <footer class="footer"><div class="wrap footer-row"><div class="brand"><span><span class="brandname">Sedekah Subuh</span><span class="brandtag">Cake & Bakery · Bandar Lampung</span></span></div><div class="footer-note">Roti yang sampai, amanah yang terjaga.</div></div></footer>
+  <script>
+    const toggle=document.querySelector('.menu-toggle');const menu=document.querySelector('.mobile-menu');toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰'});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰'}));
+    const navLinks=[...document.querySelectorAll('.links a')];
+    const navSections=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+    const updateNavigation=()=>{let active=0;const threshold=document.querySelector('.top').offsetHeight+32;navSections.forEach((section,i)=>{if(section&&section.getBoundingClientRect().top<=threshold)active=i});navLinks.forEach((link,i)=>{if(i===active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});};
+    let navigationFrame=0;
+    window.addEventListener('scroll',()=>{if(!navigationFrame)navigationFrame=requestAnimationFrame(()=>{updateNavigation();navigationFrame=0})},{passive:true});
+    window.addEventListener('resize',updateNavigation);
+    updateNavigation();
+    const STORAGE_KEY='sedekah-subuh-records-v2';const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);const today=new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'short',year:'numeric'}).format(new Date());
+    const initialDonations=[{id:'SS-2026-001',name:'Rina Aulia',anonymous:false,amount:140000,method:'BCA',date:'5 Des 2026',status:'Terkonfirmasi'},{id:'SS-2026-002',name:'',anonymous:true,amount:70000,method:'Tunai',date:'6 Des 2026',status:'Tersalurkan'},{id:'SS-2026-003',name:'Dimas Pratama',anonymous:false,amount:35000,method:'BNI',date:'8 Des 2026',status:'Menunggu verifikasi'}];
+    let donations;try{donations=JSON.parse(localStorage.getItem(STORAGE_KEY))}catch{donations=null}if(!Array.isArray(donations))donations=initialDonations;
+    // Update the original example records and retain recorded bank names.
+    const exampleBanks={'SS-2026-001':'BCA','SS-2026-003':'BNI'};
+    for(const d of donations){if(d.method==='Transfer bank'){if(d.bank){d.method=d.bank;delete d.bank;}else if(exampleBanks[d.id]&&initialDonations.some(s=>s.id===d.id&&s.name===d.name&&s.amount===d.amount)){d.method=exampleBanks[d.id];}}}
+    const methodLabel=d=>d.method==='Transfer bank'?'BRI':d.method;
+    const save=()=>localStorage.setItem(STORAGE_KEY,JSON.stringify(donations));
+    const render=()=>{const rows=document.querySelector('#donation-rows');rows.innerHTML='';const sorted=[...donations].reverse();document.querySelector('#empty-records').hidden=sorted.length>0;document.querySelector('#record-count').textContent=`${donations.length} catatan`;for(const d of sorted){const tr=document.createElement('tr');const display=d.anonymous?'Donatur anonim':(d.name||'Donatur tanpa nama');const statusClass=d.status==='Terkonfirmasi'?'confirmed':d.status==='Tersalurkan'?'delivered':'pending';tr.innerHTML=`<td><b>${escapeHtml(display)}</b><small>${escapeHtml(d.id)}</small></td><td>${escapeHtml(d.date)}</td><td>${rupiah(d.amount)}</td><td>${Math.floor(d.amount/70000)}</td><td>${escapeHtml(methodLabel(d))}</td><td><span class="status status-${statusClass}">${escapeHtml(d.status)}</span></td>`;rows.appendChild(tr)}const confirmed=donations.filter(d=>d.status==='Terkonfirmasi'||d.status==='Tersalurkan').reduce((s,d)=>s+d.amount,0);const supported=Math.floor(confirmed/70000);const delivered=donations.filter(d=>d.status==='Tersalurkan').reduce((s,d)=>s+Math.floor(d.amount/70000),0);const pending=donations.filter(d=>d.status==='Menunggu verifikasi').length;document.querySelector('#admin-total').textContent=rupiah(confirmed);document.querySelector('#admin-boxes').textContent=supported;document.querySelector('#admin-delivered').textContent=delivered;document.querySelector('#admin-pending').textContent=pending;document.querySelector('#public-total').textContent=rupiah(confirmed);document.querySelector('#public-boxes').textContent=`${supported} box`;document.querySelector('#public-delivered').textContent=`${delivered} box`;};
+    function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+    const amountInput=document.querySelector('#donation-amount');const estimate=document.querySelector('#box-estimate');amountInput.addEventListener('input',()=>{const amount=Number(amountInput.value)||0;const boxes=Math.floor(amount/70000);const rest=amount%70000;estimate.textContent=boxes?`Setara ${boxes} box${rest?` + ${rupiah(rest)} untuk box berikutnya`:''} (patokan Rp70.000 per box).`:'Belum mencapai patokan 1 box (Rp70.000).'});
+    document.querySelector('#donor-anonymous').addEventListener('change',e=>{document.querySelector('#donor-name').disabled=e.target.checked;if(e.target.checked)document.querySelector('#donor-name').value=''});
+    const methodInput=document.querySelector('#donation-method');
+    const otherBank=document.querySelector('#other-bank');
+    const syncOtherBank=()=>{const show=methodInput.value==='Bank lainnya';otherBank.hidden=!show;otherBank.disabled=!show;otherBank.required=show;if(!show)otherBank.value='';};
+    methodInput.addEventListener('change',syncOtherBank);
+    syncOtherBank();
+    document.querySelector('#donation-form').addEventListener('submit',e=>{e.preventDefault();const amount=Number(amountInput.value);if(!Number.isFinite(amount)||amount<1000){amountInput.reportValidity();return}const id=`SS-${String(Date.now()).slice(-6)}`;donations.push({id,name:document.querySelector('#donor-name').value.trim(),anonymous:document.querySelector('#donor-anonymous').checked,amount,method:methodInput.value==='Bank lainnya'?otherBank.value.trim():methodInput.value,purpose:document.querySelector('#donation-purpose').value,date:today,status:'Menunggu verifikasi'});save();render();const box=Math.floor(amount/70000);const toast=document.querySelector('#donation-success');toast.innerHTML=`<span class="success-icon">✓</span><span><b>Donasi berhasil dicatat.</b><small>ID ${escapeHtml(id)} · ${escapeHtml(rupiah(amount))}${box?` · setara ${box} box`:''} · Menunggu verifikasi</small></span><a href="#dashboard">Lihat dashboard</a>`;toast.hidden=false;e.target.reset();syncOtherBank();amountInput.value=70000;document.querySelector('#donor-name').disabled=false;estimate.textContent='Setara dengan 1 box (patokan Rp70.000 per box).';document.querySelector('#dashboard').scrollIntoView({behavior:'smooth',block:'start'})});
+    document.querySelector('#reset-demo').addEventListener('click',()=>{if(!confirm('Kembalikan daftar donasi ke data awal?'))return;donations=[...initialDonations];save();render();document.querySelector('#donation-success').hidden=true});
+    document.querySelector('#export-csv').addEventListener('click',()=>{const csv=[['ID','Donatur','Nominal','Metode','Tanggal','Status'],...donations.map(d=>[d.id,d.anonymous?'Anonim':d.name,d.amount,methodLabel(d),d.date,d.status])].map(row=>row.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='sedekah-subuh-donasi.csv';a.click();URL.revokeObjectURL(a.href)});
+    render();
+  </script>
+</body>
+</html>
