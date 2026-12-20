@@ -125,6 +125,7 @@
       .hero h1{font-size:clamp(30px,9.5vw,36px)}
       .hero .actions{gap:8px}
     }
+    .admin-login{max-width:440px}.admin-login h3{font:26px var(--serif);margin:0}.admin-login p{font-size:14px;color:var(--muted);margin:10px 0 0}[hidden]{display:none!important}
   </style>
 </head>
 <body>
@@ -172,7 +173,7 @@
       <div class="wrap"><div class="section-head"><div class="eyebrow">Transparansi</div><h2>Informasi yang jelas, tanpa angka yang dibuat-buat.</h2><p>Nominal per box dan alur pencatatan bisa dilihat di sini. Rekap kegiatan aktual perlu diisi oleh pengelola.</p></div>
         <div class="transparency-grid">
           <article class="trans-card teal"><div class="eyebrow" style="color:#c8e9dc">Patokan donasi</div><div class="big-price">Rp70.000</div><div class="price-sub">untuk 1 box berisi 10 roti</div><div class="bread-count" aria-label="10 roti dalam satu box"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div><p style="margin:22px 0 0">Jumlah roti dan box diperiksa sebelum kegiatan disalurkan.</p></article>
-          <article class="trans-card"><div class="eyebrow">Rekap kegiatan</div><h3>Jejak donasi dan penyaluran</h3><p>Ringkasan dana yang diterima, jumlah box, dan hasil penyaluran.</p><div class="public-metrics"><div><span>Total terkonfirmasi</span><b id="public-total">Rp210.000</b></div><div><span>Box didukung</span><b id="public-boxes">3 box</b></div><div><span>Box tersalurkan</span><b id="public-delivered">1 box</b></div></div><div class="trans-foot">Ringkasan donasi terkonfirmasi dan penyaluran program.</div></article>
+          <article class="trans-card"><div class="eyebrow">Rekap kegiatan</div><h3>Jejak donasi dan penyaluran</h3><p>Ringkasan dana yang diterima, jumlah box, dan hasil penyaluran.</p><div class="public-metrics"><div><span>Total terkonfirmasi</span><b id="public-total">—</b></div><div><span>Box didukung</span><b id="public-boxes">—</b></div><div><span>Box tersalurkan</span><b id="public-delivered">—</b></div></div><div class="trans-foot">Ringkasan donasi terkonfirmasi dan penyaluran program.</div></article>
         </div>
       </div>
     </section>
@@ -220,44 +221,25 @@
     </section>
     <section class="dashboard-section" id="dashboard">
       <div class="wrap">
-        <div class="dashboard-head"><div><div class="eyebrow">Area pengelola</div><h2>Dashboard donasi</h2><p>Ringkasan donasi dan penyaluran program.</p></div><div class="dashboard-tools"><button class="btn btn-soft" id="export-csv" type="button">Unduh CSV</button><button class="btn btn-reset" id="reset-demo" type="button">Atur ulang data</button></div></div>
+        <div class="dashboard-head"><div><div class="eyebrow">Area pengelola</div><h2>Dashboard donasi</h2><p>Ringkasan donasi dan penyaluran program.</p></div><div class="dashboard-tools" id="admin-tools" hidden><button class="btn btn-soft" id="export-csv" type="button">Unduh CSV</button><button class="btn btn-reset" id="logout-admin" type="button">Keluar</button></div></div>
+        <form class="donation-form admin-login" id="admin-login">
+          <h3>Login pengelola</h3>
+          <label class="field-label" for="admin-email">Email</label>
+          <input id="admin-email" type="email" autocomplete="username" required>
+          <label class="field-label" for="admin-password">Password</label>
+          <input id="admin-password" type="password" autocomplete="current-password" required>
+          <button class="btn btn-primary form-submit" type="submit">Login</button>
+          <p id="login-message" role="status"></p>
+        </form>
+        <div id="admin-data" hidden>
         <div class="dashboard-metrics"><article><span>Total donasi terkonfirmasi</span><b id="admin-total">Rp210.000</b><small>Dana tercatat</small></article><article><span>Box didukung</span><b id="admin-boxes">3</b><small>Per Rp70.000</small></article><article><span>Box tersalurkan</span><b id="admin-delivered">1</b><small>Jumlah distribusi</small></article><article><span>Menunggu verifikasi</span><b id="admin-pending">1</b><small>Perlu konfirmasi</small></article></div>
         <div class="records-card"><div class="records-title"><div><h3>Riwayat donasi</h3><p>Donasi terbaru dan status penyalurannya.</p></div><span class="record-count" id="record-count">3 catatan</span></div><div class="table-wrap"><table class="data-table records-table"><thead><tr><th>Donatur</th><th>Tanggal</th><th>Nominal</th><th>Box</th><th>Metode</th><th>Status</th></tr></thead><tbody id="donation-rows"></tbody></table></div><div class="empty-records" id="empty-records" hidden>Belum ada catatan donasi. Tambahkan donasi melalui formulir di atas.</div><div class="records-foot">Informasi donatur hanya tampil di area pengelola. Ringkasan publik tidak menampilkan identitas donatur.</div></div>
       </div>
+        </div>
     </section>
     <div class="cta"><div class="wrap"><div class="cta-box"><div><h2>Setiap donasi,<br>tercatat dengan baik.</h2><p>Pantau dana yang diterima dan box roti yang disalurkan.</p></div><div class="cta-actions"><a class="btn btn-primary" href="#donasi">Donasi sekarang</a><a class="btn btn-soft" href="#dashboard">Lihat dashboard</a></div></div></div></div>
   </main>
   <footer class="footer"><div class="wrap footer-row"><div class="brand"><span><span class="brandname">Sedekah Subuh</span><span class="brandtag">Cake & Bakery · Bandar Lampung</span></span></div><div class="footer-note">Roti yang sampai, amanah yang terjaga.</div></div></footer>
-  <script>
-    const toggle=document.querySelector('.menu-toggle');const menu=document.querySelector('.mobile-menu');toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰'});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰'}));
-    const navLinks=[...document.querySelectorAll('.links a')];
-    const navSections=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
-    const updateNavigation=()=>{let active=0;const threshold=document.querySelector('.top').offsetHeight+32;navSections.forEach((section,i)=>{if(section&&section.getBoundingClientRect().top<=threshold)active=i});navLinks.forEach((link,i)=>{if(i===active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});};
-    let navigationFrame=0;
-    window.addEventListener('scroll',()=>{if(!navigationFrame)navigationFrame=requestAnimationFrame(()=>{updateNavigation();navigationFrame=0})},{passive:true});
-    window.addEventListener('resize',updateNavigation);
-    updateNavigation();
-    const STORAGE_KEY='sedekah-subuh-records-v2';const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);const today=new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'short',year:'numeric'}).format(new Date());
-    const initialDonations=[{id:'SS-2026-001',name:'Rina Aulia',anonymous:false,amount:140000,method:'BCA',date:'5 Des 2026',status:'Terkonfirmasi'},{id:'SS-2026-002',name:'',anonymous:true,amount:70000,method:'Tunai',date:'6 Des 2026',status:'Tersalurkan'},{id:'SS-2026-003',name:'Dimas Pratama',anonymous:false,amount:35000,method:'BNI',date:'8 Des 2026',status:'Menunggu verifikasi'}];
-    let donations;try{donations=JSON.parse(localStorage.getItem(STORAGE_KEY))}catch{donations=null}if(!Array.isArray(donations))donations=initialDonations;
-    // Update the original example records and retain recorded bank names.
-    const exampleBanks={'SS-2026-001':'BCA','SS-2026-003':'BNI'};
-    for(const d of donations){if(d.method==='Transfer bank'){if(d.bank){d.method=d.bank;delete d.bank;}else if(exampleBanks[d.id]&&initialDonations.some(s=>s.id===d.id&&s.name===d.name&&s.amount===d.amount)){d.method=exampleBanks[d.id];}}}
-    const methodLabel=d=>d.method==='Transfer bank'?'BRI':d.method;
-    const save=()=>localStorage.setItem(STORAGE_KEY,JSON.stringify(donations));
-    const render=()=>{const rows=document.querySelector('#donation-rows');rows.innerHTML='';const sorted=[...donations].reverse();document.querySelector('#empty-records').hidden=sorted.length>0;document.querySelector('#record-count').textContent=`${donations.length} catatan`;for(const d of sorted){const tr=document.createElement('tr');const display=d.anonymous?'Donatur anonim':(d.name||'Donatur tanpa nama');const statusClass=d.status==='Terkonfirmasi'?'confirmed':d.status==='Tersalurkan'?'delivered':'pending';tr.innerHTML=`<td><b>${escapeHtml(display)}</b><small>${escapeHtml(d.id)}</small></td><td>${escapeHtml(d.date)}</td><td>${rupiah(d.amount)}</td><td>${Math.floor(d.amount/70000)}</td><td>${escapeHtml(methodLabel(d))}</td><td><span class="status status-${statusClass}">${escapeHtml(d.status)}</span></td>`;rows.appendChild(tr)}const confirmed=donations.filter(d=>d.status==='Terkonfirmasi'||d.status==='Tersalurkan').reduce((s,d)=>s+d.amount,0);const supported=Math.floor(confirmed/70000);const delivered=donations.filter(d=>d.status==='Tersalurkan').reduce((s,d)=>s+Math.floor(d.amount/70000),0);const pending=donations.filter(d=>d.status==='Menunggu verifikasi').length;document.querySelector('#admin-total').textContent=rupiah(confirmed);document.querySelector('#admin-boxes').textContent=supported;document.querySelector('#admin-delivered').textContent=delivered;document.querySelector('#admin-pending').textContent=pending;document.querySelector('#public-total').textContent=rupiah(confirmed);document.querySelector('#public-boxes').textContent=`${supported} box`;document.querySelector('#public-delivered').textContent=`${delivered} box`;};
-    function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-    const amountInput=document.querySelector('#donation-amount');const estimate=document.querySelector('#box-estimate');amountInput.addEventListener('input',()=>{const amount=Number(amountInput.value)||0;const boxes=Math.floor(amount/70000);const rest=amount%70000;estimate.textContent=boxes?`Setara ${boxes} box${rest?` + ${rupiah(rest)} untuk box berikutnya`:''} (patokan Rp70.000 per box).`:'Belum mencapai patokan 1 box (Rp70.000).'});
-    document.querySelector('#donor-anonymous').addEventListener('change',e=>{document.querySelector('#donor-name').disabled=e.target.checked;if(e.target.checked)document.querySelector('#donor-name').value=''});
-    const methodInput=document.querySelector('#donation-method');
-    const otherBank=document.querySelector('#other-bank');
-    const syncOtherBank=()=>{const show=methodInput.value==='Bank lainnya';otherBank.hidden=!show;otherBank.disabled=!show;otherBank.required=show;if(!show)otherBank.value='';};
-    methodInput.addEventListener('change',syncOtherBank);
-    syncOtherBank();
-    document.querySelector('#donation-form').addEventListener('submit',e=>{e.preventDefault();const amount=Number(amountInput.value);if(!Number.isFinite(amount)||amount<1000){amountInput.reportValidity();return}const id=`SS-${String(Date.now()).slice(-6)}`;donations.push({id,name:document.querySelector('#donor-name').value.trim(),anonymous:document.querySelector('#donor-anonymous').checked,amount,method:methodInput.value==='Bank lainnya'?otherBank.value.trim():methodInput.value,purpose:document.querySelector('#donation-purpose').value,date:today,status:'Menunggu verifikasi'});save();render();const box=Math.floor(amount/70000);const toast=document.querySelector('#donation-success');toast.innerHTML=`<span class="success-icon">✓</span><span><b>Donasi berhasil dicatat.</b><small>ID ${escapeHtml(id)} · ${escapeHtml(rupiah(amount))}${box?` · setara ${box} box`:''} · Menunggu verifikasi</small></span><a href="#dashboard">Lihat dashboard</a>`;toast.hidden=false;e.target.reset();syncOtherBank();amountInput.value=70000;document.querySelector('#donor-name').disabled=false;estimate.textContent='Setara dengan 1 box (patokan Rp70.000 per box).';document.querySelector('#dashboard').scrollIntoView({behavior:'smooth',block:'start'})});
-    document.querySelector('#reset-demo').addEventListener('click',()=>{if(!confirm('Kembalikan daftar donasi ke data awal?'))return;donations=[...initialDonations];save();render();document.querySelector('#donation-success').hidden=true});
-    document.querySelector('#export-csv').addEventListener('click',()=>{const csv=[['ID','Donatur','Nominal','Metode','Tanggal','Status'],...donations.map(d=>[d.id,d.anonymous?'Anonim':d.name,d.amount,methodLabel(d),d.date,d.status])].map(row=>row.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='sedekah-subuh-donasi.csv';a.click();URL.revokeObjectURL(a.href)});
-    render();
-  </script>
+  <script src="app.js" defer></script>
 </body>
 </html>
