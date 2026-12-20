@@ -127,6 +127,7 @@
     }
     .admin-login{max-width:440px}.admin-login h3{font:26px var(--serif);margin:0}.admin-login p{font-size:14px;color:var(--muted);margin:10px 0 0}[hidden]{display:none!important}
     .records-table{min-width:780px}.approve-button{padding:7px 13px;font-size:12px;white-space:nowrap}#approval-message:empty{display:none}#approval-message{color:var(--teal-dark);font-size:13px;margin:12px 0 0}
+    .pending-panel{margin:18px 0}.pending-item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}#pending-donations{margin-top:14px}#pending-donations p{color:var(--muted);font-size:14px;margin:0}@media(max-width:640px){.pending-item{flex-wrap:wrap}.pending-panel .records-title{flex-wrap:wrap}}
   </style>
 </head>
 <body>
@@ -234,13 +235,18 @@
         </form>
         <div id="admin-data" hidden>
         <div class="dashboard-metrics"><article><span>Total donasi terkonfirmasi</span><b id="admin-total">Rp210.000</b><small>Dana tercatat</small></article><article><span>Box didukung</span><b id="admin-boxes">3</b><small>Per Rp70.000</small></article><article><span>Box tersalurkan</span><b id="admin-delivered">1</b><small>Jumlah distribusi</small></article><article><span>Menunggu verifikasi</span><b id="admin-pending">1</b><small>Perlu konfirmasi</small></article></div>
-        <div class="records-card"><div class="records-title"><div><h3>Riwayat donasi</h3><p>Donasi terbaru dan status penyalurannya.</p></div><span class="record-count" id="record-count">3 catatan</span></div><p id="approval-message" role="status" aria-live="polite"></p><div class="table-wrap"><table class="data-table records-table"><thead><tr><th>Donatur</th><th>Tanggal</th><th>Nominal</th><th>Box</th><th>Metode</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="donation-rows"></tbody></table></div><div class="empty-records" id="empty-records" hidden>Belum ada catatan donasi. Tambahkan donasi melalui formulir di atas.</div><div class="records-foot">Informasi donatur hanya tampil di area pengelola. Ringkasan publik tidak menampilkan identitas donatur.</div></div>
+        <div class="records-card pending-panel">
+          <div class="records-title"><div><h3>Menunggu konfirmasi</h3><p>Cek dana di rekening sebelum mengonfirmasi.</p></div><button class="btn btn-soft" id="refresh-pending" type="button">Muat ulang</button></div>
+          <div id="pending-donations"></div>
+          <p id="approval-message" role="status" aria-live="polite"></p>
+        </div>
+        <div class="records-card"><div class="records-title"><div><h3>Riwayat donasi</h3><p>Donasi terbaru dan status penyalurannya.</p></div><span class="record-count" id="record-count">3 catatan</span></div><div class="table-wrap"><table class="data-table records-table"><thead><tr><th>Donatur</th><th>Tanggal</th><th>Nominal</th><th>Box</th><th>Metode</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="donation-rows"></tbody></table></div><div class="empty-records" id="empty-records" hidden>Belum ada catatan donasi. Tambahkan donasi melalui formulir di atas.</div><div class="records-foot">Informasi donatur hanya tampil di area pengelola. Ringkasan publik tidak menampilkan identitas donatur.</div></div>
       </div>
         </div>
     </section>
     <div class="cta"><div class="wrap"><div class="cta-box"><div><h2>Setiap donasi,<br>tercatat dengan baik.</h2><p>Pantau dana yang diterima dan box roti yang disalurkan.</p></div><div class="cta-actions"><a class="btn btn-primary" href="#donasi">Donasi sekarang</a><a class="btn btn-soft" href="#dashboard">Lihat dashboard</a></div></div></div></div>
   </main>
   <footer class="footer"><div class="wrap footer-row"><div class="brand"><span><span class="brandname">Sedekah Subuh</span><span class="brandtag">Cake & Bakery · Bandar Lampung</span></span></div><div class="footer-note">Roti yang sampai, amanah yang terjaga.</div></div></footer>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=approve2" defer></script>
 </body>
 </html>

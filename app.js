@@ -131,6 +131,7 @@ function signOut() {
   adminToken = null;
   adminRows = [];
   $('#donation-rows').replaceChildren();
+  $('#pending-donations').replaceChildren();
   $('#approval-message').textContent = '';
   setAdminView(false);
 }
@@ -157,6 +158,28 @@ async function loadAdmin() {
   try {
     const rows = await api('/rest/v1/donations?select=id,donor_name,anonymous,amount,method,status,created_at&order=created_at.desc', {token: adminToken});
     adminRows = rows;
+    const queue = $('#pending-donations');
+    queue.replaceChildren();
+    const pendingRows = rows.filter(d => d.status === 'Menunggu verifikasi');
+    if (!pendingRows.length) {
+      const empty = document.createElement('p');
+      empty.textContent = 'Tidak ada donasi yang menunggu verifikasi.';
+      queue.appendChild(empty);
+    }
+    for (const d of pendingRows) {
+      const item = document.createElement('div');
+      item.className = 'pending-item';
+      const detail = document.createElement('span');
+      detail.textContent = (d.anonymous ? 'Donatur anonim' : d.donor_name || 'Donatur tanpa nama')
+        + ' · ' + rupiah(d.amount) + ' · ' + d.method;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn-primary approve-button';
+      button.textContent = 'Konfirmasi';
+      button.addEventListener('click', () => confirmDonation(d.id, button));
+      item.append(detail, button);
+      queue.appendChild(item);
+    }
     const tbody = $('#donation-rows');
     tbody.replaceChildren();
     for (const d of rows) {
@@ -199,6 +222,9 @@ async function loadAdmin() {
     $('#login-message').textContent = 'Sesi berakhir atau akses gagal. Silakan login kembali.';
   }
 }
+$('#refresh-pending').addEventListener('click', () => {
+  if (adminToken) loadAdmin();
+});
 $('#admin-login').addEventListener('submit', async e => {
   e.preventDefault();
   const message = $('#login-message');
