@@ -64,16 +64,11 @@ methodInput.addEventListener('change', syncOtherBank);
 syncOtherBank();
 function syncPublicConsent() {
   const consent = $('#public-name-consent');
-  const available = !$('#donor-anonymous').checked && Boolean($('#donor-name').value.trim());
+  const available = Boolean($('#donor-name').value.trim());
   consent.disabled = !available;
   if (!available) consent.checked = false;
 }
 $('#donor-name').addEventListener('input', syncPublicConsent);
-$('#donor-anonymous').addEventListener('change', e => {
-  $('#donor-name').disabled = e.target.checked;
-  if (e.target.checked) $('#donor-name').value = '';
-  syncPublicConsent();
-});
 function updateEstimate() {
   const amount = Number(amountInput.value) || 0;
   const boxes = Math.floor(amount / 70000), rest = amount % 70000;
@@ -131,14 +126,15 @@ $('#donation-form').addEventListener('submit', async e => {
   button.disabled = true;
   toast.hidden = false;
   toast.textContent = 'Menyimpan donasi…';
-  const anonymous = $('#donor-anonymous').checked;
+  const donorName = $('#donor-name').value.trim();
+  const anonymous = !donorName;
   try {
     await api('/rest/v1/donations', {
       method: 'POST',
       body: {
-        donor_name: anonymous ? null : $('#donor-name').value.trim() || null,
+        donor_name: donorName || null,
         anonymous,
-        public_name_consent: !anonymous && Boolean($('#donor-name').value.trim()) && $('#public-name-consent').checked,
+        public_name_consent: !anonymous && $('#public-name-consent').checked,
         amount: Number(amountInput.value),
         method: methodInput.value === 'Bank lainnya' ? otherBank.value.trim() : methodInput.value,
         purpose: $('#donation-purpose').value
@@ -146,7 +142,6 @@ $('#donation-form').addEventListener('submit', async e => {
     });
     toast.textContent = 'Donasi berhasil dicatat. Menunggu verifikasi.';
     e.target.reset();
-    $('#donor-name').disabled = false;
     syncPublicConsent();
     syncOtherBank();
     updateEstimate();

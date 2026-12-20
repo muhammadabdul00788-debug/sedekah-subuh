@@ -137,6 +137,7 @@
     .public-donation strong{display:block;color:var(--teal-dark);margin:5px 0}
     @media(max-width:760px){.public-donations{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:480px){.public-donations{grid-template-columns:1fr}}
+    .name-hint{font-size:12px;color:var(--muted);margin:5px 0 0}
   </style>
 </head>
 <body>
@@ -215,8 +216,9 @@
             <div class="form-top"><div><span class="form-kicker">FORM DONASI</span><h3>Ikut titip sedekah</h3></div></div>
             <label class="field-label" for="donor-name">Nama donatur <span>opsional</span></label>
             <input id="donor-name" name="donorName" type="text" maxlength="60" placeholder="Nama donatur" autocomplete="name">
-            <label class="check-row"><input type="checkbox" id="donor-anonymous"><span>Tampilkan sebagai donatur anonim</span></label>
-            <label class="check-row"><input type="checkbox" id="public-name-consent" disabled><span>Izinkan nama saya tampil di daftar donasi publik</span></label>
+            
+            <label class="check-row"><input type="checkbox" id="public-name-consent" disabled><span>Tampilkan nama saya di halaman publik</span></label>
+            <p class="name-hint">Kosongkan nama jika ingin anonim sepenuhnya.</p>
             <label class="field-label" for="donation-amount">Nominal donasi</label>
             <div class="amount-wrap"><span>Rp</span><input id="donation-amount" name="amount" type="number" min="1000" step="1000" value="70000" required></div>
             <div class="amount-hint" id="box-estimate">Setara dengan 1 box (patokan Rp70.000 per box).</div>
@@ -263,6 +265,6 @@
     <div class="cta"><div class="wrap"><div class="cta-box"><div><h2>Setiap donasi,<br>tercatat dengan baik.</h2><p>Pantau dana yang diterima dan box roti yang disalurkan.</p></div><div class="cta-actions"><a class="btn btn-primary" href="#donasi">Donasi sekarang</a><a class="btn btn-soft" href="#dashboard">Lihat dashboard</a></div></div></div></div>
   </main>
   <footer class="footer"><div class="wrap footer-row"><div class="brand"><span><span class="brandname">Sedekah Subuh</span><span class="brandtag">Cake & Bakery · Bandar Lampung</span></span></div><div class="footer-note">Roti yang sampai, amanah yang terjaga.</div></div></footer>
-  <script src="app.js?v=publicfeed1" defer></script>
+  <script src="app.js?v=publicfeed2" defer></script>
 </body>
 </html>
