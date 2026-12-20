@@ -126,6 +126,7 @@
       .hero .actions{gap:8px}
     }
     .admin-login{max-width:440px}.admin-login h3{font:26px var(--serif);margin:0}.admin-login p{font-size:14px;color:var(--muted);margin:10px 0 0}[hidden]{display:none!important}
+    .records-table{min-width:780px}.approve-button{padding:7px 13px;font-size:12px;white-space:nowrap}#approval-message:empty{display:none}#approval-message{color:var(--teal-dark);font-size:13px;margin:12px 0 0}
   </style>
 </head>
 <body>
@@ -233,7 +234,7 @@
         </form>
         <div id="admin-data" hidden>
         <div class="dashboard-metrics"><article><span>Total donasi terkonfirmasi</span><b id="admin-total">Rp210.000</b><small>Dana tercatat</small></article><article><span>Box didukung</span><b id="admin-boxes">3</b><small>Per Rp70.000</small></article><article><span>Box tersalurkan</span><b id="admin-delivered">1</b><small>Jumlah distribusi</small></article><article><span>Menunggu verifikasi</span><b id="admin-pending">1</b><small>Perlu konfirmasi</small></article></div>
-        <div class="records-card"><div class="records-title"><div><h3>Riwayat donasi</h3><p>Donasi terbaru dan status penyalurannya.</p></div><span class="record-count" id="record-count">3 catatan</span></div><div class="table-wrap"><table class="data-table records-table"><thead><tr><th>Donatur</th><th>Tanggal</th><th>Nominal</th><th>Box</th><th>Metode</th><th>Status</th></tr></thead><tbody id="donation-rows"></tbody></table></div><div class="empty-records" id="empty-records" hidden>Belum ada catatan donasi. Tambahkan donasi melalui formulir di atas.</div><div class="records-foot">Informasi donatur hanya tampil di area pengelola. Ringkasan publik tidak menampilkan identitas donatur.</div></div>
+        <div class="records-card"><div class="records-title"><div><h3>Riwayat donasi</h3><p>Donasi terbaru dan status penyalurannya.</p></div><span class="record-count" id="record-count">3 catatan</span></div><p id="approval-message" role="status" aria-live="polite"></p><div class="table-wrap"><table class="data-table records-table"><thead><tr><th>Donatur</th><th>Tanggal</th><th>Nominal</th><th>Box</th><th>Metode</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="donation-rows"></tbody></table></div><div class="empty-records" id="empty-records" hidden>Belum ada catatan donasi. Tambahkan donasi melalui formulir di atas.</div><div class="records-foot">Informasi donatur hanya tampil di area pengelola. Ringkasan publik tidak menampilkan identitas donatur.</div></div>
       </div>
         </div>
     </section>

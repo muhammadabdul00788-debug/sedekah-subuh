@@ -131,7 +131,27 @@ function signOut() {
   adminToken = null;
   adminRows = [];
   $('#donation-rows').replaceChildren();
+  $('#approval-message').textContent = '';
   setAdminView(false);
+}
+async function confirmDonation(id, button) {
+  if (!adminToken || !confirm('Pastikan dana sudah masuk ke rekening. Konfirmasi donasi ini?')) return;
+  const message = $('#approval-message');
+  button.disabled = true;
+  message.textContent = 'Memproses konfirmasi…';
+  try {
+    const updated = await api('/rest/v1/rpc/confirm_donation', {
+      token: adminToken, method: 'POST', body: {donation_id: id}
+    });
+    message.textContent = updated
+      ? 'Donasi berhasil dikonfirmasi.'
+      : 'Status donasi sudah berubah atau catatan tidak ditemukan.';
+    await loadAdmin();
+    await loadSummary();
+  } catch (error) {
+    message.textContent = 'Konfirmasi gagal. ' + error.message;
+    button.disabled = false;
+  }
 }
 async function loadAdmin() {
   try {
@@ -151,6 +171,18 @@ async function loadAdmin() {
         td.textContent = value;
         tr.appendChild(td);
       });
+      const action = document.createElement('td');
+      if (d.status === 'Menunggu verifikasi') {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn btn-soft approve-button';
+        button.textContent = 'Konfirmasi';
+        button.addEventListener('click', () => confirmDonation(d.id, button));
+        action.appendChild(button);
+      } else {
+        action.textContent = '—';
+      }
+      tr.appendChild(action);
       tbody.appendChild(tr);
     }
     $('#record-count').textContent = rows.length + ' catatan';
