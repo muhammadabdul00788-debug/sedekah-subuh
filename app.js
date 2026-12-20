@@ -62,9 +62,17 @@ function syncOtherBank() {
 }
 methodInput.addEventListener('change', syncOtherBank);
 syncOtherBank();
+function syncPublicConsent() {
+  const consent = $('#public-name-consent');
+  const available = !$('#donor-anonymous').checked && Boolean($('#donor-name').value.trim());
+  consent.disabled = !available;
+  if (!available) consent.checked = false;
+}
+$('#donor-name').addEventListener('input', syncPublicConsent);
 $('#donor-anonymous').addEventListener('change', e => {
   $('#donor-name').disabled = e.target.checked;
   if (e.target.checked) $('#donor-name').value = '';
+  syncPublicConsent();
 });
 function updateEstimate() {
   const amount = Number(amountInput.value) || 0;
@@ -87,6 +95,35 @@ async function loadSummary() {
   }
 }
 
+async function loadPublicFeed() {
+  const feed = $('#public-donations');
+  try {
+    const rows = await api('/rest/v1/rpc/recent_public_donations', {method: 'POST', body: {}});
+    feed.replaceChildren();
+    if (!rows.length) {
+      const empty = document.createElement('p');
+      empty.textContent = 'Belum ada donasi terkonfirmasi untuk ditampilkan.';
+      feed.appendChild(empty);
+    }
+    for (const row of rows) {
+      const card = document.createElement('article');
+      card.className = 'public-donation';
+      const name = document.createElement('b');
+      name.textContent = row.donor_label;
+      const amount = document.createElement('strong');
+      amount.textContent = rupiah(row.amount);
+      const date = document.createElement('span');
+      date.textContent = formatDate(row.donation_date + 'T12:00:00') + ' · ' + row.status;
+      card.append(name, amount, date);
+      feed.appendChild(card);
+    }
+  } catch {
+    const error = document.createElement('p');
+    error.textContent = 'Daftar donasi belum dapat dimuat.';
+    feed.replaceChildren(error);
+  }
+}
+
 $('#donation-form').addEventListener('submit', async e => {
   e.preventDefault();
   const button = e.target.querySelector('[type=submit]');
@@ -101,6 +138,7 @@ $('#donation-form').addEventListener('submit', async e => {
       body: {
         donor_name: anonymous ? null : $('#donor-name').value.trim() || null,
         anonymous,
+        public_name_consent: !anonymous && Boolean($('#donor-name').value.trim()) && $('#public-name-consent').checked,
         amount: Number(amountInput.value),
         method: methodInput.value === 'Bank lainnya' ? otherBank.value.trim() : methodInput.value,
         purpose: $('#donation-purpose').value
@@ -109,6 +147,7 @@ $('#donation-form').addEventListener('submit', async e => {
     toast.textContent = 'Donasi berhasil dicatat. Menunggu verifikasi.';
     e.target.reset();
     $('#donor-name').disabled = false;
+    syncPublicConsent();
     syncOtherBank();
     updateEstimate();
     loadSummary();
@@ -149,6 +188,7 @@ async function confirmDonation(id, button) {
       : 'Status donasi sudah berubah atau catatan tidak ditemukan.';
     await loadAdmin();
     await loadSummary();
+    await loadPublicFeed();
   } catch (error) {
     message.textContent = 'Konfirmasi gagal. ' + error.message;
     button.disabled = false;
@@ -266,3 +306,5 @@ $('#export-csv').addEventListener('click', () => {
 });
 setAdminView(false);
 loadSummary();
+syncPublicConsent();
+loadPublicFeed();

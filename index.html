@@ -128,6 +128,15 @@
     .admin-login{max-width:440px}.admin-login h3{font:26px var(--serif);margin:0}.admin-login p{font-size:14px;color:var(--muted);margin:10px 0 0}[hidden]{display:none!important}
     .records-table{min-width:780px}.approve-button{padding:7px 13px;font-size:12px;white-space:nowrap}#approval-message:empty{display:none}#approval-message{color:var(--teal-dark);font-size:13px;margin:12px 0 0}
     .pending-panel{margin:18px 0}.pending-item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}#pending-donations{margin-top:14px}#pending-donations p{color:var(--muted);font-size:14px;margin:0}@media(max-width:640px){.pending-item{flex-wrap:wrap}.pending-panel .records-title{flex-wrap:wrap}}
+    .public-feed{margin-top:20px}
+    .public-feed .records-title h3{margin-top:8px}
+    .public-donations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+    .public-donation{background:var(--mint2);border-radius:14px;padding:15px 17px;min-width:0}
+    .public-donation b,.public-donation span{display:block;overflow-wrap:anywhere}
+    .public-donation span,.public-donations>p{font-size:13px;color:var(--muted)}
+    .public-donation strong{display:block;color:var(--teal-dark);margin:5px 0}
+    @media(max-width:760px){.public-donations{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:480px){.public-donations{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -178,7 +187,13 @@
           <article class="trans-card"><div class="eyebrow">Rekap kegiatan</div><h3>Jejak donasi dan penyaluran</h3><p>Ringkasan dana yang diterima, jumlah box, dan hasil penyaluran.</p><div class="public-metrics"><div><span>Total terkonfirmasi</span><b id="public-total">—</b></div><div><span>Box didukung</span><b id="public-boxes">—</b></div><div><span>Box tersalurkan</span><b id="public-delivered">—</b></div></div><div class="trans-foot">Ringkasan donasi terkonfirmasi dan penyaluran program.</div></article>
         </div>
       </div>
-    </section>
+            <div class="wrap public-feed">
+          <div class="records-card">
+            <div class="records-title"><div><div class="eyebrow">Transparansi</div><h3>Donasi terbaru</h3><p>Donasi yang sudah dikonfirmasi pengelola.</p></div></div>
+            <div id="public-donations" class="public-donations" aria-live="polite"><p>Memuat donasi…</p></div>
+          </div>
+        </div>
+      </section>
     <section class="location" id="lokasi">
       <div class="wrap location-grid"><div><div class="section-head"><div class="eyebrow">Lokasi program</div><h2>Dari Bandar Lampung, untuk sesama.</h2></div><p class="address">Jl. Turunan Pemuka, Gg. ST Mansur 2 No. 123, Pramuka, Bandar Lampung.</p><div class="location-note">Lokasi dan kelompok penerima dapat menyesuaikan permintaan donatur serta rencana penyaluran.</div></div>
         <div class="map-art" role="img" aria-label="Ilustrasi peta lokasi program di Bandar Lampung"><svg viewBox="0 0 600 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 68 C95 25 110 125 215 82 S350 24 420 78 530 132 640 70" fill="none" stroke="#fffefa" stroke-width="20"/><path d="M-30 246 C80 180 140 298 240 240 S390 188 450 230 540 291 630 220" fill="none" stroke="#fffefa" stroke-width="16"/><path d="M104 -20 C135 75 60 120 115 205 S183 270 147 360" fill="none" stroke="#fffefa" stroke-width="14"/><path d="M380 -20 C330 45 405 117 365 170 S305 256 343 350" fill="none" stroke="#fffefa" stroke-width="13"/><path d="M-10 154 C110 112 194 168 280 139 S430 117 620 158" fill="none" stroke="#cadbca" stroke-width="3" stroke-dasharray="4 8"/><path d="M215 -20 C262 52 227 112 278 193 S333 276 300 350" fill="none" stroke="#cadbca" stroke-width="3" stroke-dasharray="4 8"/><circle cx="300" cy="155" r="31" fill="#08796d" opacity=".12"/><circle cx="300" cy="155" r="13" fill="#08796d"/><circle cx="300" cy="155" r="5" fill="#fffefa"/></svg><div class="map-label"><span class="map-pin">●</span> Pramuka, Bandar Lampung</div></div>
@@ -201,6 +216,7 @@
             <label class="field-label" for="donor-name">Nama donatur <span>opsional</span></label>
             <input id="donor-name" name="donorName" type="text" maxlength="60" placeholder="Nama donatur" autocomplete="name">
             <label class="check-row"><input type="checkbox" id="donor-anonymous"><span>Tampilkan sebagai donatur anonim</span></label>
+            <label class="check-row"><input type="checkbox" id="public-name-consent" disabled><span>Izinkan nama saya tampil di daftar donasi publik</span></label>
             <label class="field-label" for="donation-amount">Nominal donasi</label>
             <div class="amount-wrap"><span>Rp</span><input id="donation-amount" name="amount" type="number" min="1000" step="1000" value="70000" required></div>
             <div class="amount-hint" id="box-estimate">Setara dengan 1 box (patokan Rp70.000 per box).</div>
@@ -247,6 +263,6 @@
     <div class="cta"><div class="wrap"><div class="cta-box"><div><h2>Setiap donasi,<br>tercatat dengan baik.</h2><p>Pantau dana yang diterima dan box roti yang disalurkan.</p></div><div class="cta-actions"><a class="btn btn-primary" href="#donasi">Donasi sekarang</a><a class="btn btn-soft" href="#dashboard">Lihat dashboard</a></div></div></div></div>
   </main>
   <footer class="footer"><div class="wrap footer-row"><div class="brand"><span><span class="brandname">Sedekah Subuh</span><span class="brandtag">Cake & Bakery · Bandar Lampung</span></span></div><div class="footer-note">Roti yang sampai, amanah yang terjaga.</div></div></footer>
-  <script src="app.js?v=approve2" defer></script>
+  <script src="app.js?v=publicfeed1" defer></script>
 </body>
 </html>
